@@ -13,7 +13,7 @@ A Python utility that automates patching IDA Pro binaries and generating valid 1
 ## Features
 
 - 🛠️ **IDA 9.5 Binary Patching**: Patches the obfuscated 1024-bit RSA modulus in `.rdata`, updates the SHA-256 key-binding mask (`hexrays-local-license-rsa-v1`), and updates the four digest-XORed length checks in `.text` (`ida.dll` / `ida32.dll`), while keeping legacy IDA 9.1 support.
-- 🔑 **License Generation**: Creates a valid 10-year `idapro.hexlic` with the 32-byte padding layout expected by IDA 9.5 (or 33-byte for 9.1).
+- 🔑 **License Generation**: Creates a valid 10-year `idapro.hexlic` for IDA 9.5 (and legacy 9.1).
 - 📦 **All Add-ons Included**: `HEXX86`, `HEXX64`, `HEXARM`, `HEXARM64`, `HEXMIPS`, `HEXMIPS64`, `HEXPPC`, `HEXPPC64`, `HEXRV`, `HEXRV64`, `HEXARC`, `HEXARC64`, `HEXV850`, `HEXDALVIK`, `HEXTRICORE`, and `HEXQDSP6`.
 - ✅ **Idempotent & Safe**: Detects already-patched binaries and reports `PermissionError` if run without Administrator privileges on `Program Files`.
 

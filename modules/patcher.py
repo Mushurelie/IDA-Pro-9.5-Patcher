@@ -125,7 +125,7 @@ def encrypt(data: bytes) -> bytes:
     encrypted = pow(le_bytes_to_int(data[::-1]), private_key, pub_modulus_patched)
     return int_to_le_bytes(encrypted)
 
-def sign_license(payload: dict, pad_len: int = 32) -> str:
+def sign_license(payload: dict, pad_len: int = 33) -> str:
     data_str = json_stringify_sorted({"payload": payload})
     buffer = bytearray(128)
     buffer[:pad_len] = b"\x42" * pad_len
@@ -184,7 +184,7 @@ def patch_binary(file_path: str):
     print(f"Patch: {file_path} - OK")
     return "9.1"
 
-def generate_license_file(output: str = LICENSE_FILENAME, product_version: str = "9.5", pad_len: int = 32):
+def generate_license_file(output: str = LICENSE_FILENAME, product_version: str = "9.5", pad_len: int = 33):
     license_data = create_license_data(product_version=product_version)
     add_all_addons(license_data)
     license_data["signature"] = sign_license(license_data["payload"], pad_len=pad_len)
